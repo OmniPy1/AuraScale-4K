@@ -1,9 +1,6 @@
 name: Build AuraScale 4K APK
 
-on:
-  push:
-    branches: [ main, master ]
-  workflow_dispatch:
+on: [push, workflow_dispatch]
 
 permissions:
   contents: write
