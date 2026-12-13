@@ -1,0 +1,65 @@
+name: Build AuraScale 4K APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Auto-unpack AuraScale-4K.zip if present
+        run: |
+          if [ -f "AuraScale-4K.zip" ]; then
+            echo "Found AuraScale-4K.zip — extracting project files..."
+            unzip -o AuraScale-4K.zip -d .
+          fi
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle 8.10.2
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Build Debug APK
+        run: gradle assembleDebug --stacktrace --no-daemon
+
+      - name: Prepare Release APK
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk AuraScale-4K-v1.1.${{ github.run_number }}.apk
+          ls -lh AuraScale-4K-v1.1.${{ github.run_number }}.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AuraScale-4K-APK
+          path: AuraScale-4K-v1.1.${{ github.run_number }}.apk
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.1.${{ github.run_number }}
+          name: AuraScale 4K v1.1.${{ github.run_number }}
+          body: |
+            Automated build of **AuraScale 4K Final** for Android (`arm64-v8a`).
+            - **True Neural AI Upscaling (Videos & Photos):** On-device ONNX Runtime (`Real-ESRGAN x2 / x4` downloader + custom `.onnx` import) with optional Unlimited Duration toggle
+            - **Quick Trim & 3-Second Instant Preview:** Test any 4K preset on 3 seconds before committing to a full render, plus Smart Auto-Pilot clip analysis
+            - **Pro Restoration Suite:** Orientation-aware 4K/2K, 60/120fps & 0.5x/0.25x AI Slow-Mo with Scene-Cut Protection, Anti-Shake Stabilization (`vidstab`/`deshake`), Enhancement Strength & Cinematic Film Grain sliders, Night/Concert Low-Light Boost, Face Recovery, HDR Vivid, AI Audio Cleanup, 60fps GIF, and Audio Master (M4A)
+            - **Smart Link & Background Engine:** `yt-dlp` downloader with SponsorBlock auto-cut, Subtitle embedding, Preview-Before-Saving toggle, CPU Wake-Lock & Battery Optimization exemption
+            - **Material You Expressive UI:** Pure `#000000` AMOLED Black + Dynamic Wallpaper / Cosmic Aurora palette, TextureView 400%-zoom Split-Screen Compare Player (Video, Photo, GIF & Audio), Persistent Vault, Cache Cleaner, and In-App GitHub Releases Auto-Updater
+          files: AuraScale-4K-v1.1.${{ github.run_number }}.apk
