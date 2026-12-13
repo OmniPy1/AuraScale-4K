@@ -34,31 +34,32 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
-      - name: Build Final Debug APK
+      - name: Build Final v1.3 Debug APK
         run: |
-          VER_CODE=$((100 + ${{ github.run_number }}))
-          gradle assembleDebug -PappVersionCode=$VER_CODE -PappVersionName=1.2.${{ github.run_number }} --stacktrace --no-daemon
+          VER_CODE=$((200 + ${{ github.run_number }}))
+          gradle assembleDebug -PappVersionCode=$VER_CODE -PappVersionName=1.3.${{ github.run_number }} --stacktrace --no-daemon
 
       - name: Prepare Release APK
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk AuraScale-4K-v1.2.${{ github.run_number }}.apk
-          ls -lh AuraScale-4K-v1.2.${{ github.run_number }}.apk
+          cp app/build/outputs/apk/debug/app-debug.apk AuraScale-4K-v1.3.${{ github.run_number }}.apk
+          ls -lh AuraScale-4K-v1.3.${{ github.run_number }}.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: AuraScale-4K-APK
-          path: AuraScale-4K-v1.2.${{ github.run_number }}.apk
+          path: AuraScale-4K-v1.3.${{ github.run_number }}.apk
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.${{ github.run_number }}
-          name: AuraScale 4K v1.2.${{ github.run_number }}
+          tag_name: v1.3.${{ github.run_number }}
+          name: AuraScale 4K v1.3.${{ github.run_number }}
           body: |
-            Final release build of **AuraScale 4K** for Android (`arm64-v8a`):
-            - 9 curated ONNX AI upscalers (4x-ClearReality SPAN, 4x-UltraSharp V2, 4x-PurePhoto RealPLSKR, 4x-Nomos8k SPAN Strong, Real-ESRGAN Anime 6B, General x4v3, 2x-NomosUni Compact, 4x-UltraSharp FP16, Real-ESRGAN x2 Plus)
-            - Universal FP32 + FP16 ONNX engine with NNAPI probe & automatic CPU fallback
-            - Active model switcher & custom `.onnx` model manager in Vault
-            - Exact semantic version matching for GitHub Releases Auto-Updater
-          files: AuraScale-4K-v1.2.${{ github.run_number }}.apk
+            Final **v1.3** release of **AuraScale 4K** for Android (`arm64-v8a`):
+            - Built-in Smart Browser tab with Ad, Tracker, Telemetry & Pop-Up Blocker (seed rules + 1-tap HaGeZi Pro Mini & Pop-Up Ads updater)
+            - Strict Redirect Lock blocking auto-redirects, pop-unders, and `intent://` hijacks with 1-tap Allow Once
+            - Live Video Sniffer with multi-resolution HLS (`.m3u8`), DASH (`.mpd`), and direct MP4/WebM detection + 1-tap **4K Upscale**, **Original**, or **Audio (M4A)**
+            - 1-tap **Open in Browser** fallback whenever a link fails in `yt-dlp`
+            - Consistent APK signing keystore so all future GitHub Releases install seamlessly in place
+          files: AuraScale-4K-v1.3.${{ github.run_number }}.apk
