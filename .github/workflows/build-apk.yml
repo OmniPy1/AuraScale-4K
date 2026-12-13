@@ -57,9 +57,9 @@ jobs:
           name: AuraScale 4K v1.3.${{ github.run_number }}
           body: |
             Final **v1.3** release of **AuraScale 4K** for Android (`arm64-v8a`):
-            - Built-in Smart Browser tab with Ad, Tracker, Telemetry & Pop-Up Blocker (seed rules + 1-tap HaGeZi Pro Mini & Pop-Up Ads updater)
-            - Strict Redirect Lock blocking auto-redirects, pop-unders, and `intent://` hijacks with 1-tap Allow Once
-            - Live Video Sniffer with multi-resolution HLS (`.m3u8`), DASH (`.mpd`), and direct MP4/WebM detection + 1-tap **4K Upscale**, **Original**, or **Audio (M4A)**
-            - 1-tap **Open in Browser** fallback whenever a link fails in `yt-dlp`
-            - Consistent APK signing keystore so all future GitHub Releases install seamlessly in place
+            - Full-tab Material You Expressive Smart Browser with sleek pill omnibox, collapsible bookmarks/tools tray, fullscreen HTML5 video, and SPA navigation tracking
+            - Ad, Tracker, Telemetry & Pop-Up Blocker (seed rules + 1-tap HaGeZi Pro Mini & Pop-Up Ads updater) + Strict Redirect Lock with 1-tap Allow Once
+            - Live Video Sniffer with multi-resolution HLS (`.m3u8`), DASH (`.mpd`), direct MP4/WebM detection, and 1-tap **4K Upscale**, **Original**, or **Audio (M4A)**
+            - Redesigned 4-tab Expressive Floating Dock (auto-hides on keyboard/fullscreen), single-line Studio action buttons, and full Vault ONNX model titles
+            - 9 curated ONNX AI upscalers (FP32 & FP16) + consistent APK signing keystore for seamless in-place GitHub Releases auto-updates
           files: AuraScale-4K-v1.3.${{ github.run_number }}.apk
