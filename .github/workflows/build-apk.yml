@@ -37,25 +37,31 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
-      - name: Build Debug APK
-        run: gradle assembleDebug --stacktrace --no-daemon
+      - name: Build Final Debug APK
+        run: |
+          VER_CODE=$((100 + ${{ github.run_number }}))
+          gradle assembleDebug -PappVersionCode=$VER_CODE -PappVersionName=1.2.${{ github.run_number }} --stacktrace --no-daemon
 
       - name: Prepare Release APK
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk AuraScale-4K-v1.1.${{ github.run_number }}.apk
-          ls -lh AuraScale-4K-v1.1.${{ github.run_number }}.apk
+          cp app/build/outputs/apk/debug/app-debug.apk AuraScale-4K-v1.2.${{ github.run_number }}.apk
+          ls -lh AuraScale-4K-v1.2.${{ github.run_number }}.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: AuraScale-4K-APK
-          path: AuraScale-4K-v1.1.${{ github.run_number }}.apk
+          path: AuraScale-4K-v1.2.${{ github.run_number }}.apk
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.${{ github.run_number }}
-          name: AuraScale 4K v1.1.${{ github.run_number }}
+          tag_name: v1.2.${{ github.run_number }}
+          name: AuraScale 4K v1.2.${{ github.run_number }}
           body: |
-            Automated build of **AuraScale 4K Final** for Android (`arm64-v8a`).
-          files: AuraScale-4K-v1.1.${{ github.run_number }}.apk
+            Final release build of **AuraScale 4K** for Android (`arm64-v8a`):
+            - 9 curated ONNX AI upscalers (4x-ClearReality SPAN, 4x-UltraSharp V2, 4x-PurePhoto RealPLSKR, 4x-Nomos8k SPAN Strong, Real-ESRGAN Anime 6B, General x4v3, 2x-NomosUni Compact, 4x-UltraSharp FP16, Real-ESRGAN x2 Plus)
+            - Universal FP32 + FP16 ONNX engine with NNAPI probe & automatic CPU fallback
+            - Active model switcher & custom `.onnx` model manager in Vault
+            - Exact semantic version matching for GitHub Releases Auto-Updater
+          files: AuraScale-4K-v1.2.${{ github.run_number }}.apk
