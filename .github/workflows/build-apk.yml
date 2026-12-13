@@ -34,14 +34,14 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
-      - name: Build Final v1.3 Debug APK
+      - name: Build Optimized v1.3 Release APK
         run: |
           VER_CODE=$((200 + ${{ github.run_number }}))
-          gradle assembleDebug -PappVersionCode=$VER_CODE -PappVersionName=1.3.${{ github.run_number }} --stacktrace --no-daemon
+          gradle assembleRelease -PappVersionCode=$VER_CODE -PappVersionName=1.3.${{ github.run_number }} --stacktrace --no-daemon
 
       - name: Prepare Release APK
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk AuraScale-4K-v1.3.${{ github.run_number }}.apk
+          cp app/build/outputs/apk/release/app-release.apk AuraScale-4K-v1.3.${{ github.run_number }}.apk
           ls -lh AuraScale-4K-v1.3.${{ github.run_number }}.apk
 
       - name: Upload APK Artifact
@@ -56,10 +56,9 @@ jobs:
           tag_name: v1.3.${{ github.run_number }}
           name: AuraScale 4K v1.3.${{ github.run_number }}
           body: |
-            Final **v1.3** release of **AuraScale 4K** for Android (`arm64-v8a`):
-            - Full-tab Material You Expressive Smart Browser with sleek pill omnibox, collapsible bookmarks/tools tray, fullscreen HTML5 video, and SPA navigation tracking
-            - Ad, Tracker, Telemetry & Pop-Up Blocker (seed rules + 1-tap HaGeZi Pro Mini & Pop-Up Ads updater) + Strict Redirect Lock with 1-tap Allow Once
-            - Live Video Sniffer with multi-resolution HLS (`.m3u8`), DASH (`.mpd`), direct MP4/WebM detection, and 1-tap **4K Upscale**, **Original**, or **Audio (M4A)**
-            - Redesigned 4-tab Expressive Floating Dock (auto-hides on keyboard/fullscreen), single-line Studio action buttons, and full Vault ONNX model titles
-            - 9 curated ONNX AI upscalers (FP32 & FP16) + consistent APK signing keystore for seamless in-place GitHub Releases auto-updates
+            Final **v1.3 Release** build of **AuraScale 4K** for Android (`arm64-v8a`):
+            - 4 switchable pure-AMOLED themes in Vault: **Material You**, **Cosmic Aurora**, **Pixel**, and **iOS 27 Glass**
+            - 120fps-smooth floating Quick Tools & Bookmarks overlay and loading bar in Smart Browser (zero WebView DOM reflows)
+            - R8-optimized Release APK with resource shrinking & ProGuard keep rules, signed with the permanent keystore for seamless in-place GitHub Releases auto-updates
+            - Built-in Ad, Tracker, Telemetry & Pop-Up Blocker (HaGeZi Pro Mini + Pop-Up Ads) + Strict Redirect Lock + Live Video Sniffer (1-tap **4K Upscale**, **Original**, or **Audio M4A**)
           files: AuraScale-4K-v1.3.${{ github.run_number }}.apk
