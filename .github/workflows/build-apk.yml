@@ -28,8 +28,9 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android SDK Licenses
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
       - name: Setup Gradle 8.10.2
         uses: gradle/actions/setup-gradle@v4
@@ -57,9 +58,4 @@ jobs:
           name: AuraScale 4K v1.1.${{ github.run_number }}
           body: |
             Automated build of **AuraScale 4K Final** for Android (`arm64-v8a`).
-            - **True Neural AI Upscaling (Videos & Photos):** On-device ONNX Runtime (`Real-ESRGAN x2 / x4` downloader + custom `.onnx` import) with optional Unlimited Duration toggle
-            - **Quick Trim & 3-Second Instant Preview:** Test any 4K preset on 3 seconds before committing to a full render, plus Smart Auto-Pilot clip analysis
-            - **Pro Restoration Suite:** Orientation-aware 4K/2K, 60/120fps & 0.5x/0.25x AI Slow-Mo with Scene-Cut Protection, Anti-Shake Stabilization (`vidstab`/`deshake`), Enhancement Strength & Cinematic Film Grain sliders, Night/Concert Low-Light Boost, Face Recovery, HDR Vivid, AI Audio Cleanup, 60fps GIF, and Audio Master (M4A)
-            - **Smart Link & Background Engine:** `yt-dlp` downloader with SponsorBlock auto-cut, Subtitle embedding, Preview-Before-Saving toggle, CPU Wake-Lock & Battery Optimization exemption
-            - **Material You Expressive UI:** Pure `#000000` AMOLED Black + Dynamic Wallpaper / Cosmic Aurora palette, TextureView 400%-zoom Split-Screen Compare Player (Video, Photo, GIF & Audio), Persistent Vault, Cache Cleaner, and In-App GitHub Releases Auto-Updater
           files: AuraScale-4K-v1.1.${{ github.run_number }}.apk
