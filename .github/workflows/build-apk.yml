@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Auto-unpack AuraScale-4K.zip if present
         run: |
@@ -20,7 +20,7 @@ jobs:
           fi
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           java-version: '17'
           distribution: 'temurin'
@@ -30,43 +30,37 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
       - name: Setup Gradle 8.10.2
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '8.10.2'
 
-      - name: Build Optimized v1.3 Release APK
+      - name: Build Optimized v1.6 Release APK
         run: |
-          VER_CODE=$((200 + ${{ github.run_number }}))
-          for attempt in 1 2 3; do
-            echo "Build attempt $attempt of 3"
-            if gradle assembleRelease -PappVersionCode=$VER_CODE -PappVersionName=1.3.${{ github.run_number }} --no-daemon; then
-              exit 0
-            fi
-            echo "Build failed, retrying in 20s..."
-            sleep 20
-          done
-          exit 1
+          VER_CODE=$((300 + ${{ github.run_number }}))
+          gradle assembleRelease -PappVersionCode=$VER_CODE -PappVersionName=1.6.${{ github.run_number }} --stacktrace --no-daemon
 
       - name: Prepare Release APK
         run: |
-          cp app/build/outputs/apk/release/app-release.apk AuraScale-4K-v1.3.${{ github.run_number }}.apk
-          ls -lh AuraScale-4K-v1.3.${{ github.run_number }}.apk
+          cp app/build/outputs/apk/release/app-release.apk AuraScale-4K-v1.6.${{ github.run_number }}.apk
+          ls -lh AuraScale-4K-v1.6.${{ github.run_number }}.apk
 
       - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: AuraScale-4K-APK
-          path: AuraScale-4K-v1.3.${{ github.run_number }}.apk
+          path: AuraScale-4K-v1.6.${{ github.run_number }}.apk
 
       - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
-          tag_name: v1.3.${{ github.run_number }}
-          name: AuraScale 4K v1.3.${{ github.run_number }}
+          tag_name: v1.6.${{ github.run_number }}
+          name: AuraScale 4K v1.6.${{ github.run_number }}
           body: |
-            Final **v1.3 Release** build of **AuraScale 4K** for Android (`arm64-v8a`):
-            - 4 switchable pure-AMOLED themes in Vault: **Material You**, **Cosmic Aurora**, **Pixel**, and **iOS 27 Glass**
-            - 120fps-smooth floating Quick Tools & Bookmarks overlay and loading bar in Smart Browser (zero WebView DOM reflows)
-            - R8-optimized Release APK with resource shrinking & ProGuard keep rules, signed with the permanent keystore for seamless in-place GitHub Releases auto-updates
-            - Built-in Ad, Tracker, Telemetry & Pop-Up Blocker (HaGeZi Pro Mini + Pop-Up Ads) + Strict Redirect Lock + Live Video Sniffer (1-tap **4K Upscale**, **Original**, or **Audio M4A**)
-          files: AuraScale-4K-v1.3.${{ github.run_number }}.apk
+            Final **v1.6 All-In-One Release** build of **AuraScale 4K** for Android (`arm64-v8a`):
+            - **Private Biometric & 4-Digit PIN Vault**: `.nomedia`-isolated internal storage hidden from Android Gallery, protected by fingerprint/face/screen lock or a custom 4-digit PIN
+            - **Zero-Setup Auto Free Cloud AI Studio (19 Presets)**: 14 free uncensored image presets (**Deliberate 3.0**, **Photon**, **LUSTIFY/ICBINP XL**, **FLUX.1 Schnell/Chroma**, **Qwen-Image**, **Z-Image/Krea2 Turbo**, **Juggernaut/RealVisXL**, **Zeipher**, **CyberRealistic Pony**, **Pony V6 XL**, **WAI-ANI NSFW**, **Illustrious/NoobAI**, **AfterDark Hentai**, **Nova Furry**) + **Multi-Model Fast Queue** + **Auto-Retry** + **1-Tap Magic Prompt Enhancer** + **Free Img2Img Photo Remix** + **Instant 1080p Motion Video** & **Auto-4K ONNX Upscaler**
+            - **AI Studio History & Inline Video Player**: persistent prompt/seed history, **Starred** favorites filter, 1-tap **Reuse** (prompt + negative + locked seed), and inline Media3 ExoPlayer previews
+            - **Batch Multi-Select & Discord Size Targets**: queue up to 20 videos/photos at once in **Studio**, export under **Discord <25MB** or **Compact <10MB**, and grab full-res PNG frames directly from the **Compare** scrubber
+            - **Smart Browser Upgrades**: custom persistent bookmarks (**+ Save**), **Picture-in-Picture (PiP)** floating video window, 1-tap **Wipe** session cookies/cache, HaGeZi Pro Mini + Pop-Up blocking, Strict Redirect Lock, and live video sniffer
+            - **4 Pure-AMOLED Themes**: **Material You**, **Cosmic Aurora**, **Pixel**, and **iOS 27 Glass**, R8-optimized & signed with the permanent keystore for seamless in-place GitHub Releases auto-updates
+          files: AuraScale-4K-v1.6.${{ github.run_number }}.apk
