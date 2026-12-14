@@ -40,30 +40,32 @@ jobs:
           gradle-version: '8.10.2'
           cache-provider: 'basic'
 
-      - name: Build Optimized v1.9 Release APK
+      - name: Build Optimized v2.1 Release APK
         run: |
-          VER_CODE=$((600 + ${{ github.run_number }}))
-          gradle assembleRelease -PappVersionCode=$VER_CODE -PappVersionName=1.9.${{ github.run_number }} --stacktrace --no-daemon
+          VER_CODE=$((800 + ${{ github.run_number }}))
+          gradle assembleRelease -PappVersionCode=$VER_CODE -PappVersionName=2.1.${{ github.run_number }} --stacktrace --no-daemon
 
       - name: Prepare Release APK
         run: |
-          cp app/build/outputs/apk/release/app-release.apk AuraScale-v1.9.${{ github.run_number }}.apk
-          ls -lh AuraScale-v1.9.${{ github.run_number }}.apk
+          cp app/build/outputs/apk/release/app-release.apk AuraScale-v2.1.${{ github.run_number }}.apk
+          ls -lh AuraScale-v2.1.${{ github.run_number }}.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v7
         with:
           name: AuraScale-APK
-          path: AuraScale-v1.9.${{ github.run_number }}.apk
+          path: AuraScale-v2.1.${{ github.run_number }}.apk
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v1.9.${{ github.run_number }}
-          name: AuraScale v1.9.${{ github.run_number }}
+          tag_name: v2.1.${{ github.run_number }}
+          name: AuraScale v2.1.${{ github.run_number }}
           body: |
-            Final **v1.9 On-Device AI Vision Search & Fullscreen Gestures** build of **AuraScale** for Android (`arm64-v8a`):
-            - **Real On-Device AI Vision & OCR Photo Search (ML Kit Bundled)**: statically bundled Google ML Kit Image Labeling (400+ real visual concepts like hair, person, selfie, car, dog, cat, food, clothing, sky, electronics) + Latin OCR Text Recognition (finds words inside screenshots & signs like `iPad`, `Netflix`, `AuraScale`), synonym expansion, live AI indexing progress bar, tappable AI-discovered tag chips, match reason badges, and instant search from both Photos & Albums tabs
-            - **Fixed Fullscreen Photo & Video Gestures**: pager-safe multi-touch gesture engine so swiping left/right smoothly moves between photos & videos at `1.0x`, swiping down drags & closes fullscreen, swiping up opens Media Details, pinch/double-tap zooms `1.0x–5.0x` cleanly, and video vertical drags control brightness (left) & volume (right) without blocking horizontal swipes
-            - **UI Polish & Expressive Setup Wizard**: compact single-line search bar, crisp single-line `Start AuraScale` button on Step 4, page counters (`3 / 37`) in fullscreen viewer, 1-tap **Set as Wallpaper** & **No EXIF** privacy stripper, Bluetooth disconnect auto-pause, 200% Vol boost, Sleep Timer, and App-Wide + Private Vault Lock
-          files: AuraScale-v1.9.${{ github.run_number }}.apk
+            Final **v2.1 Pro Suite (Fingerprint Lock, Encrypted Vault, Photo Editor, Cleaner & Pro Video Tools)** build of **AuraScale** for Android (`arm64-v8a`):
+            - **Native Fingerprint Unlock (Vault & App Lock)**: direct Android `BiometricPrompt` fingerprint unlock option in **Setup Wizard**, **Private Locked Vault**, and **App-Wide Lock** with 4-digit PIN & device credential fallback
+            - **Private Locked Vault Pro**: 3-column thumbnail grid + list toggle, batch multi-select export/delete, **AES-256-GCM Encrypted Backup & Restore (`.asvault`)**, automatic **Recents Privacy Shield (`FLAG_SECURE`)**, and optional **4-Digit Decoy PIN** (opens an empty vault)
+            - **Duplicates & Large Files Cleaner + Native 30-Day Trash**: 1-tap duplicate & largest-file cleaner inside **Photos** plus native `MediaStore.createTrashRequest` in multi-select and fullscreen viewer
+            - **On-Device Quick Photo Editor**: Rotate 90°, Flip H/V, Aspect Crop (`1:1`, `3:4`, `4:3`, `16:9`, `9:16`), and live Brightness/Contrast/Saturation sliders with **Save Copy** & **Save & 4K**
+            - **Pro Video Player & Create Upgrades**: External `.SRT`/`.VTT` subtitle loader with `±100ms`/`±500ms` sync offset, 1-tap **Clip GIF** & **Audio M4A** export from A-B loop, **Screen-Off Background Audio** (`mediaPlayback` service), and **Saved Prompt Recipes** in **Create**
+          files: AuraScale-v2.1.${{ github.run_number }}.apk
