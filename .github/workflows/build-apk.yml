@@ -1,4 +1,4 @@
-name: Build AuraScale 4K APK
+name: Build AuraScale APK
 
 on: [push, workflow_dispatch]
 
@@ -12,11 +12,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Auto-unpack AuraScale-4K.zip if present
+      - name: Auto-unpack project ZIP if present
         run: |
-          if [ -f "AuraScale-4K.zip" ]; then
+          if [ -f "AuraScale.zip" ]; then
+            echo "Found AuraScale.zip — extracting project files..."
+            unzip -o AuraScale.zip -d .
+          elif [ -f "AuraScale-4K.zip" ]; then
             echo "Found AuraScale-4K.zip — extracting project files..."
             unzip -o AuraScale-4K.zip -d .
+          else
+            echo "No root ZIP archive found — building checked-in sources..."
           fi
 
       - name: Set up JDK 17
@@ -33,34 +38,34 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '8.10.2'
+          cache-provider: 'basic'
 
-      - name: Build Optimized v1.6 Release APK
+      - name: Build Optimized v1.8 Release APK
         run: |
-          VER_CODE=$((300 + ${{ github.run_number }}))
-          gradle assembleRelease -PappVersionCode=$VER_CODE -PappVersionName=1.6.${{ github.run_number }} --stacktrace --no-daemon
+          VER_CODE=$((500 + ${{ github.run_number }}))
+          gradle assembleRelease -PappVersionCode=$VER_CODE -PappVersionName=1.8.${{ github.run_number }} --stacktrace --no-daemon
 
       - name: Prepare Release APK
         run: |
-          cp app/build/outputs/apk/release/app-release.apk AuraScale-4K-v1.6.${{ github.run_number }}.apk
-          ls -lh AuraScale-4K-v1.6.${{ github.run_number }}.apk
+          cp app/build/outputs/apk/release/app-release.apk AuraScale-v1.8.${{ github.run_number }}.apk
+          ls -lh AuraScale-v1.8.${{ github.run_number }}.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v7
         with:
-          name: AuraScale-4K-APK
-          path: AuraScale-4K-v1.6.${{ github.run_number }}.apk
+          name: AuraScale-APK
+          path: AuraScale-v1.8.${{ github.run_number }}.apk
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v1.6.${{ github.run_number }}
-          name: AuraScale 4K v1.6.${{ github.run_number }}
+          tag_name: v1.8.${{ github.run_number }}
+          name: AuraScale v1.8.${{ github.run_number }}
           body: |
-            Final **v1.6 All-In-One Release** build of **AuraScale 4K** for Android (`arm64-v8a`):
-            - **Private Biometric & 4-Digit PIN Vault**: `.nomedia`-isolated internal storage hidden from Android Gallery, protected by fingerprint/face/screen lock or a custom 4-digit PIN
-            - **Zero-Setup Auto Free Cloud AI Studio (19 Presets)**: 14 free uncensored image presets (**Deliberate 3.0**, **Photon**, **LUSTIFY/ICBINP XL**, **FLUX.1 Schnell/Chroma**, **Qwen-Image**, **Z-Image/Krea2 Turbo**, **Juggernaut/RealVisXL**, **Zeipher**, **CyberRealistic Pony**, **Pony V6 XL**, **WAI-ANI NSFW**, **Illustrious/NoobAI**, **AfterDark Hentai**, **Nova Furry**) + **Multi-Model Fast Queue** + **Auto-Retry** + **1-Tap Magic Prompt Enhancer** + **Free Img2Img Photo Remix** + **Instant 1080p Motion Video** & **Auto-4K ONNX Upscaler**
-            - **AI Studio History & Inline Video Player**: persistent prompt/seed history, **Starred** favorites filter, 1-tap **Reuse** (prompt + negative + locked seed), and inline Media3 ExoPlayer previews
-            - **Batch Multi-Select & Discord Size Targets**: queue up to 20 videos/photos at once in **Studio**, export under **Discord <25MB** or **Compact <10MB**, and grab full-res PNG frames directly from the **Compare** scrubber
-            - **Smart Browser Upgrades**: custom persistent bookmarks (**+ Save**), **Picture-in-Picture (PiP)** floating video window, 1-tap **Wipe** session cookies/cache, HaGeZi Pro Mini + Pop-Up blocking, Strict Redirect Lock, and live video sniffer
-            - **4 Pure-AMOLED Themes**: **Material You**, **Cosmic Aurora**, **Pixel**, and **iOS 27 Glass**, R8-optimized & signed with the permanent keystore for seamless in-place GitHub Releases auto-updates
-          files: AuraScale-4K-v1.6.${{ github.run_number }}.apk
+            Final **v1.8 All-In-One Release** build of **AuraScale** for Android (`arm64-v8a`):
+            - **Interactive Material 3 Expressive Setup Wizard**: animated first-install walkthrough with pure-AMOLED theme picker, **16 GB High-RAM Boost Mode**, live Gallery permission dialog, Battery exemption, **PiP Settings** shortcut, App-Wide Lock toggle, 18+ AI unlock, and quick-launch chips (replayable anytime from **Vault → Guide**)
+            - **Pixel Photos Expressive Gallery (`Photos` tab) & Smart Visual Search**: date-grouped timeline, 2-column Albums view, 3/4-column grid toggle, `4K` & duration badges, on-device 48-D visual color/mood/4K/name search + **Similar** visual match, largest-file sort, `IS_TRASHED` filtering, and multi-select batch 4K upscaling/Private Vault/share
+            - **Fullscreen Photo Lightbox & Pro Media3 Video Player**: 5x pinch/double-tap zoom, 1-tap **Set as Wallpaper** (Home/Lock/Both), 1-tap **No EXIF** GPS/metadata stripper, brightness/volume/seek/±10s/long-press `2.0x` gestures, `0.25x–3.0x` speed, **A-B Loop**, aspect ratios, rotate, touch lock, **200% Vol** boost, **Sleep Timer**, resume playback, audio/subtitle tracks, PiP title/subtitle polish, **Grab Frame**, and automatic **Bluetooth disconnect pause** (`ACTION_AUDIO_BECOMING_NOISY`)
+            - **App-Wide & Private Biometric / 4-Digit PIN Lock**: optional full-app background lock + `.nomedia`-isolated Private Vault with lockout safety fallback
+            - **Zero-Setup Cloud AI Studio (19 Presets) + 9 ONNX 4K Models + Smart Browser**: free AI Horde image generation, Magic Prompt Enhancer, Img2Img Remix, Instant 1080p Motion MP4, batch up to 20 files, Discord `<25MB` export, HaGeZi Pro Mini + Pop-Up blocking, Strict Redirect Lock, live video sniffer, Android 15+ FGS timeout safety, and permanent keystore signing for in-place GitHub Releases auto-updates
+          files: AuraScale-v1.8.${{ github.run_number }}.apk
