@@ -40,32 +40,31 @@ jobs:
           gradle-version: '8.10.2'
           cache-provider: 'basic'
 
-      - name: Build Optimized v2.2 Release APK
+      - name: Build Optimized v2.3.1 Release APK
         run: |
-          VER_CODE=$((900 + ${{ github.run_number }}))
-          gradle assembleRelease -PappVersionCode=$VER_CODE -PappVersionName=2.2.${{ github.run_number }} --stacktrace --no-daemon
+          VER_CODE=$((1100 + ${{ github.run_number }}))
+          gradle assembleRelease -PappVersionCode=$VER_CODE -PappVersionName=2.3.1.${{ github.run_number }} --stacktrace --no-daemon
 
       - name: Prepare Release APK
         run: |
-          cp app/build/outputs/apk/release/app-release.apk AuraScale-v2.2.${{ github.run_number }}.apk
-          ls -lh AuraScale-v2.2.${{ github.run_number }}.apk
+          cp app/build/outputs/apk/release/app-release.apk AuraScale-v2.3.1.${{ github.run_number }}.apk
+          ls -lh AuraScale-v2.3.1.${{ github.run_number }}.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v7
         with:
           name: AuraScale-APK
-          path: AuraScale-v2.2.${{ github.run_number }}.apk
+          path: AuraScale-v2.3.1.${{ github.run_number }}.apk
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v2.2.${{ github.run_number }}
-          name: AuraScale v2.2.${{ github.run_number }}
+          tag_name: v2.3.1.${{ github.run_number }}
+          name: AuraScale v2.3.1.${{ github.run_number }}
           body: |
-            Final **v2.2 Clean Settings Sheet, Smart Photo Grouping & Top Gallery Suite** build of **AuraScale** for Android (`arm64-v8a`):
-            - **Split Vault into Clean Top-Bar Settings Sheet**: moved ONNX 4K Models, WD14 NSFW Vision Tagger, Themes, Setup Guide, 16 GB High-RAM Mode, App-Wide Lock, Cache Cleaner, yt-dlp, Ad Shield & GitHub Auto-Updater into a dedicated **Settings** sheet (`⚙` top bar icon) + added **Default Startup Tab** picker so **Vault** stays 100% focused on Private Locked Vault & Saved 4K Media
-            - **People & Faces Grouping (Bundled ML Kit Face Detection `16.1.7`)**: detects faces offline, clusters people automatically under **Photos → Groups**, lets you **Name** each person (long-press or tap `Name`), and lets you search by their name anytime
-            - **Photo Stacks (Burst Grouping), Memories, Favorites & Places**: automatic burst stacking (shots within 20s), **"On This Day" & Weekly Memories** cards, persistent **Favorites** (`❤` button in fullscreen viewer & Photos), **Smart Auto-Groups** (Selfies, Screenshots, Documents/Text, 4K, Night, Pets, Cars, Food, Nature), and EXIF GPS **Places** grouping
-            - **Natural-Language Smart Search & Quick Month Jump**: search plain phrases like `videos from last week`, `larger than 20mb`, `today`, `favorites`, person names, or city names + fast month-jump chips on multi-month timelines
-            - **1-Tap Auto-Enhance & 7 Photo Filters**: added **Auto Pop**, **Vivid**, **Warm**, **Cinema**, **AMOLED**, and **Noir B&W** presets inside the Quick Photo Editor
-          files: AuraScale-v2.2.${{ github.run_number }}.apk
+            Final **v2.3.1 Multi-Theme, Simultaneous Multi-Extractor & Full Settings Suite** build of **AuraScale** for Android (`arm64-v8a`):
+            - **8 Expressive Themes (AMOLED, Tinted Dark & Daylight Light)**: added **Midnight Ocean** (navy), **Mocha Velvet** (warm espresso), **Daylight Dynamic** (light), and **Sakura & Plum** (light) alongside the 4 pure-AMOLED themes with adaptive status/navigation bars
+            - **Simultaneous Multi-Extractor Engine + Universal Webpage Video Extractor**: races `yt-dlp`, a Universal HTML5 / OpenGraph / JSON-LD / `<video>` Webpage Scraper, and a Piped / Invidious API fallback pool concurrently, plus a universal **Extract & Send Video to 4K** button across all webpages and TikTok/Shorts/Reels feeds
+            - **Full Dedicated Settings Hub (`⚙`)**: organized into **AI Models**, **Appearance & Studio**, and **Privacy & System** with high-contrast filter pills, visual theme cards, Default Startup Tab, Auto-Pilot, Unlimited Neural duration, Auto-Strip EXIF, Re-Index Visual Search, Cache Cleaner, and GitHub Auto-Updater
+            - **Recording Fixes**: fixed Private Locked Vault button squeezing (`Lock` & `Change PIN`), filtered noisy WD14 meta-tags (`no humans`, `english text`), excluded Screenshots from People & Photo Stacks, prevented keyboard pop-up on app resume, and kept Studio's AI model pill linked directly to Settings
+          files: AuraScale-v2.3.1.${{ github.run_number }}.apk
