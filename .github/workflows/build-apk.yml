@@ -40,32 +40,32 @@ jobs:
           gradle-version: '8.10.2'
           cache-provider: 'basic'
 
-      - name: Build Optimized v2.1 Release APK
+      - name: Build Optimized v2.2 Release APK
         run: |
-          VER_CODE=$((800 + ${{ github.run_number }}))
-          gradle assembleRelease -PappVersionCode=$VER_CODE -PappVersionName=2.1.${{ github.run_number }} --stacktrace --no-daemon
+          VER_CODE=$((900 + ${{ github.run_number }}))
+          gradle assembleRelease -PappVersionCode=$VER_CODE -PappVersionName=2.2.${{ github.run_number }} --stacktrace --no-daemon
 
       - name: Prepare Release APK
         run: |
-          cp app/build/outputs/apk/release/app-release.apk AuraScale-v2.1.${{ github.run_number }}.apk
-          ls -lh AuraScale-v2.1.${{ github.run_number }}.apk
+          cp app/build/outputs/apk/release/app-release.apk AuraScale-v2.2.${{ github.run_number }}.apk
+          ls -lh AuraScale-v2.2.${{ github.run_number }}.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v7
         with:
           name: AuraScale-APK
-          path: AuraScale-v2.1.${{ github.run_number }}.apk
+          path: AuraScale-v2.2.${{ github.run_number }}.apk
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v2.1.${{ github.run_number }}
-          name: AuraScale v2.1.${{ github.run_number }}
+          tag_name: v2.2.${{ github.run_number }}
+          name: AuraScale v2.2.${{ github.run_number }}
           body: |
-            Final **v2.1 Pro Suite (Fingerprint Lock, Encrypted Vault, Photo Editor, Cleaner & Pro Video Tools)** build of **AuraScale** for Android (`arm64-v8a`):
-            - **Native Fingerprint Unlock (Vault & App Lock)**: direct Android `BiometricPrompt` fingerprint unlock option in **Setup Wizard**, **Private Locked Vault**, and **App-Wide Lock** with 4-digit PIN & device credential fallback
-            - **Private Locked Vault Pro**: 3-column thumbnail grid + list toggle, batch multi-select export/delete, **AES-256-GCM Encrypted Backup & Restore (`.asvault`)**, automatic **Recents Privacy Shield (`FLAG_SECURE`)**, and optional **4-Digit Decoy PIN** (opens an empty vault)
-            - **Duplicates & Large Files Cleaner + Native 30-Day Trash**: 1-tap duplicate & largest-file cleaner inside **Photos** plus native `MediaStore.createTrashRequest` in multi-select and fullscreen viewer
-            - **On-Device Quick Photo Editor**: Rotate 90°, Flip H/V, Aspect Crop (`1:1`, `3:4`, `4:3`, `16:9`, `9:16`), and live Brightness/Contrast/Saturation sliders with **Save Copy** & **Save & 4K**
-            - **Pro Video Player & Create Upgrades**: External `.SRT`/`.VTT` subtitle loader with `±100ms`/`±500ms` sync offset, 1-tap **Clip GIF** & **Audio M4A** export from A-B loop, **Screen-Off Background Audio** (`mediaPlayback` service), and **Saved Prompt Recipes** in **Create**
-          files: AuraScale-v2.1.${{ github.run_number }}.apk
+            Final **v2.2 Clean Settings Sheet, Smart Photo Grouping & Top Gallery Suite** build of **AuraScale** for Android (`arm64-v8a`):
+            - **Split Vault into Clean Top-Bar Settings Sheet**: moved ONNX 4K Models, WD14 NSFW Vision Tagger, Themes, Setup Guide, 16 GB High-RAM Mode, App-Wide Lock, Cache Cleaner, yt-dlp, Ad Shield & GitHub Auto-Updater into a dedicated **Settings** sheet (`⚙` top bar icon) + added **Default Startup Tab** picker so **Vault** stays 100% focused on Private Locked Vault & Saved 4K Media
+            - **People & Faces Grouping (Bundled ML Kit Face Detection `16.1.7`)**: detects faces offline, clusters people automatically under **Photos → Groups**, lets you **Name** each person (long-press or tap `Name`), and lets you search by their name anytime
+            - **Photo Stacks (Burst Grouping), Memories, Favorites & Places**: automatic burst stacking (shots within 20s), **"On This Day" & Weekly Memories** cards, persistent **Favorites** (`❤` button in fullscreen viewer & Photos), **Smart Auto-Groups** (Selfies, Screenshots, Documents/Text, 4K, Night, Pets, Cars, Food, Nature), and EXIF GPS **Places** grouping
+            - **Natural-Language Smart Search & Quick Month Jump**: search plain phrases like `videos from last week`, `larger than 20mb`, `today`, `favorites`, person names, or city names + fast month-jump chips on multi-month timelines
+            - **1-Tap Auto-Enhance & 7 Photo Filters**: added **Auto Pop**, **Vivid**, **Warm**, **Cinema**, **AMOLED**, and **Noir B&W** presets inside the Quick Photo Editor
+          files: AuraScale-v2.2.${{ github.run_number }}.apk
