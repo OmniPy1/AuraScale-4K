@@ -40,32 +40,30 @@ jobs:
           gradle-version: '8.10.2'
           cache-provider: 'basic'
 
-      - name: Build Optimized v1.8 Release APK
+      - name: Build Optimized v1.9 Release APK
         run: |
-          VER_CODE=$((500 + ${{ github.run_number }}))
-          gradle assembleRelease -PappVersionCode=$VER_CODE -PappVersionName=1.8.${{ github.run_number }} --stacktrace --no-daemon
+          VER_CODE=$((600 + ${{ github.run_number }}))
+          gradle assembleRelease -PappVersionCode=$VER_CODE -PappVersionName=1.9.${{ github.run_number }} --stacktrace --no-daemon
 
       - name: Prepare Release APK
         run: |
-          cp app/build/outputs/apk/release/app-release.apk AuraScale-v1.8.${{ github.run_number }}.apk
-          ls -lh AuraScale-v1.8.${{ github.run_number }}.apk
+          cp app/build/outputs/apk/release/app-release.apk AuraScale-v1.9.${{ github.run_number }}.apk
+          ls -lh AuraScale-v1.9.${{ github.run_number }}.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v7
         with:
           name: AuraScale-APK
-          path: AuraScale-v1.8.${{ github.run_number }}.apk
+          path: AuraScale-v1.9.${{ github.run_number }}.apk
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v1.8.${{ github.run_number }}
-          name: AuraScale v1.8.${{ github.run_number }}
+          tag_name: v1.9.${{ github.run_number }}
+          name: AuraScale v1.9.${{ github.run_number }}
           body: |
-            Final **v1.8 All-In-One Release** build of **AuraScale** for Android (`arm64-v8a`):
-            - **Interactive Material 3 Expressive Setup Wizard**: animated first-install walkthrough with pure-AMOLED theme picker, **16 GB High-RAM Boost Mode**, live Gallery permission dialog, Battery exemption, **PiP Settings** shortcut, App-Wide Lock toggle, 18+ AI unlock, and quick-launch chips (replayable anytime from **Vault → Guide**)
-            - **Pixel Photos Expressive Gallery (`Photos` tab) & Smart Visual Search**: date-grouped timeline, 2-column Albums view, 3/4-column grid toggle, `4K` & duration badges, on-device 48-D visual color/mood/4K/name search + **Similar** visual match, largest-file sort, `IS_TRASHED` filtering, and multi-select batch 4K upscaling/Private Vault/share
-            - **Fullscreen Photo Lightbox & Pro Media3 Video Player**: 5x pinch/double-tap zoom, 1-tap **Set as Wallpaper** (Home/Lock/Both), 1-tap **No EXIF** GPS/metadata stripper, brightness/volume/seek/±10s/long-press `2.0x` gestures, `0.25x–3.0x` speed, **A-B Loop**, aspect ratios, rotate, touch lock, **200% Vol** boost, **Sleep Timer**, resume playback, audio/subtitle tracks, PiP title/subtitle polish, **Grab Frame**, and automatic **Bluetooth disconnect pause** (`ACTION_AUDIO_BECOMING_NOISY`)
-            - **App-Wide & Private Biometric / 4-Digit PIN Lock**: optional full-app background lock + `.nomedia`-isolated Private Vault with lockout safety fallback
-            - **Zero-Setup Cloud AI Studio (19 Presets) + 9 ONNX 4K Models + Smart Browser**: free AI Horde image generation, Magic Prompt Enhancer, Img2Img Remix, Instant 1080p Motion MP4, batch up to 20 files, Discord `<25MB` export, HaGeZi Pro Mini + Pop-Up blocking, Strict Redirect Lock, live video sniffer, Android 15+ FGS timeout safety, and permanent keystore signing for in-place GitHub Releases auto-updates
-          files: AuraScale-v1.8.${{ github.run_number }}.apk
+            Final **v1.9 On-Device AI Vision Search & Fullscreen Gestures** build of **AuraScale** for Android (`arm64-v8a`):
+            - **Real On-Device AI Vision & OCR Photo Search (ML Kit Bundled)**: statically bundled Google ML Kit Image Labeling (400+ real visual concepts like hair, person, selfie, car, dog, cat, food, clothing, sky, electronics) + Latin OCR Text Recognition (finds words inside screenshots & signs like `iPad`, `Netflix`, `AuraScale`), synonym expansion, live AI indexing progress bar, tappable AI-discovered tag chips, match reason badges, and instant search from both Photos & Albums tabs
+            - **Fixed Fullscreen Photo & Video Gestures**: pager-safe multi-touch gesture engine so swiping left/right smoothly moves between photos & videos at `1.0x`, swiping down drags & closes fullscreen, swiping up opens Media Details, pinch/double-tap zooms `1.0x–5.0x` cleanly, and video vertical drags control brightness (left) & volume (right) without blocking horizontal swipes
+            - **UI Polish & Expressive Setup Wizard**: compact single-line search bar, crisp single-line `Start AuraScale` button on Step 4, page counters (`3 / 37`) in fullscreen viewer, 1-tap **Set as Wallpaper** & **No EXIF** privacy stripper, Bluetooth disconnect auto-pause, 200% Vol boost, Sleep Timer, and App-Wide + Private Vault Lock
+          files: AuraScale-v1.9.${{ github.run_number }}.apk
